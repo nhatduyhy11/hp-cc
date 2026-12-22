@@ -96,7 +96,6 @@
   scrollbar-width: thin;
 }
 .configTabAdd {
-  composes: configTab from './ProfileTab.module.css';
   color: var(--accent);
   font-size: 1.15rem;
   border-style: dashed;

@@ -3,6 +3,8 @@ import type { CalculatorConfig } from '../../domain/types';
 import { useI18n } from '../../context/LocaleContext';
 import { cx } from '../../shared/cx';
 import { ProfileTab } from './ProfileTab';
+// Imported before ProfileManager.module.css so .configTabAdd can override .configTab
+import tabStyles from './ProfileTab.module.css';
 import styles from './ProfileManager.module.css';
 
 export type SaveStatus = 'saved' | 'unsaved' | 'error';
@@ -104,7 +106,7 @@ export function ProfileManager({
         ))}
         <button
           type="button"
-          className={styles.configTabAdd}
+          className={cx(tabStyles.configTab, styles.configTabAdd)}
           onClick={onAdd}
           aria-label={t('addProfile')}
           title={t('addProfile')}
