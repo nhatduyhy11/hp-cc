@@ -1,11 +1,6 @@
 .targetsCard {
   padding: 22px 24px 24px;
 }
-.targetGrid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 14px;
-}
 .targetBlock {
   padding: 17px;
   border: 1px solid var(--line);
@@ -62,18 +57,9 @@
   font-variant-numeric: tabular-nums;
 }
 
-@container results (max-width: 540px) {
-  .targetGrid {
-    grid-template-columns: 1fr;
-  }
-}
-
 @media (max-width: 760px) {
   .targetsCard {
     padding: 19px 16px;
-  }
-  .targetGrid {
-    grid-template-columns: 1fr;
   }
   .targetColumns {
     gap: 12px;

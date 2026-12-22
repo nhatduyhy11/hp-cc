@@ -1,13 +1,12 @@
 import type { Locale } from './domain/types';
 import { formulaMessages } from './domain/formulas.i18n';
-import { appMessages } from './App.i18n';
 import { headerMessages } from './components/Header/Header.i18n';
 import { parameterPanelMessages } from './components/ParameterPanel/ParameterPanel.i18n';
 import { accountInputsMessages } from './components/AccountInputs.i18n';
 import { guideMessages } from './components/Guide/Guide.i18n';
 import { cautionMessages } from './components/Guide/CautionButton/CautionButton.i18n';
 import { eventEstimationMessages } from './components/ResultsDashboard/EventEstimation/EventEstimation.i18n';
-import { scenarioComparisonMessages } from './components/ResultsDashboard/ScenarioComparison.i18n';
+import { hpDischargeMessages } from './components/ResultsDashboard/HpDischarge.i18n';
 import { targetProgressMessages } from './components/ResultsDashboard/TargetProgress.i18n';
 
 export type LocalizedText = Record<Locale, string>;
@@ -148,29 +147,27 @@ const commonMessages = {
 export const messageSources = [
   commonMessages,
   formulaMessages,
-  appMessages,
   headerMessages,
   parameterPanelMessages,
   accountInputsMessages,
   guideMessages,
   cautionMessages,
   eventEstimationMessages,
-  scenarioComparisonMessages,
   targetProgressMessages,
+  hpDischargeMessages,
 ] as const;
 
 export const messages = {
   ...commonMessages,
   ...formulaMessages,
-  ...appMessages,
   ...headerMessages,
   ...parameterPanelMessages,
   ...accountInputsMessages,
   ...guideMessages,
   ...cautionMessages,
   ...eventEstimationMessages,
-  ...scenarioComparisonMessages,
   ...targetProgressMessages,
+  ...hpDischargeMessages,
 };
 
 export type TranslationKey = keyof typeof messages;

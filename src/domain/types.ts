@@ -31,13 +31,6 @@ export type NumericField =
   | 'recoveryLimit'
   | 'guildLevel';
 
-export interface ScenarioTotal {
-  current: ResultWithFormula;
-  max: ResultWithFormula;
-}
-
-export type ScenarioKey = 'both' | 'noPackage' | 'noDaily' | 'neither';
-
 export interface TargetGap {
   hp: number | null;
   bottles: number | null;
@@ -58,21 +51,12 @@ export interface CalculatorResult {
   totalBottleHp: ResultWithFormula;
   extraMaxBottles: number | null;
   extraMaxHp: ResultWithFormula;
+  projectedExtra: ResultWithFormula;
   projectedCurrent: ResultWithFormula;
   projectedMax: ResultWithFormula;
-  /** Tooltip breakdown of the selected scenario; values match projectedCurrent/Max. */
-  projectionBreakdown: {
-    projectedExtra: ResultWithFormula;
-    currentLevel: ResultWithFormula;
-    guildMax: ResultWithFormula;
-  };
   hoursToFill: ResultWithFormula;
   dischargeHours: ResultWithFormula;
   dischargeHp: ResultWithFormula;
-  selectedScenario: ScenarioKey;
-  scenarios: Record<ScenarioKey, ScenarioTotal>;
-  targets: Record<
-    '3500000' | '5000000',
-    { current: TargetGap; max: TargetGap }
-  >;
+  /** Milestone of the current round. */
+  target: { hp: number; current: TargetGap; max: TargetGap };
 }

@@ -12,47 +12,39 @@ const createTestConfig = () => ({
 
 describe('calculate', () => {
   it.each([
-    { buyPackage249: true, buyDailyDiamonds: true, key: 'both', bottles: 3440 },
+    { buyPackage249: true, buyDailyDiamonds: true, bottles: 3440 },
     {
       buyPackage249: false,
       buyDailyDiamonds: true,
-      key: 'noPackage',
       bottles: 3040,
     },
     {
       buyPackage249: true,
       buyDailyDiamonds: false,
-      key: 'noDaily',
       bottles: 2540,
     },
     {
       buyPackage249: false,
       buyDailyDiamonds: false,
-      key: 'neither',
       bottles: 2140,
     },
   ] as const)(
-    'matches projected resources with the $key scenario',
-    ({ key, bottles, ...toggles }) => {
+    'matches projected resources (package: $buyPackage249, daily: $buyDailyDiamonds)',
+    ({ bottles, ...toggles }) => {
       const result = calculate(
         { ...createTestConfig(), ...toggles },
         new Date(2026, 9, 16, 16),
       );
       expect(result.totalBottles.value).toBe(bottles);
       expect(result.totalBottleHp.value).toBe(bottles * 500);
-      expect(result.projectedCurrent.value).toBe(
-        result.scenarios[key].current.value,
-      );
-      expect(result.projectedMax.value).toBe(result.scenarios[key].max.value);
-      const { projectedExtra, currentLevel, guildMax } =
-        result.projectionBreakdown;
-      expect(projectedExtra.value).toBe(
+      expect(result.projectedExtra.value).toBe(
         result.totalBottleHp.value! +
           result.resetHp.value! +
           result.recoveryHp.value!,
       );
-      expect(currentLevel.value).toBe(result.projectedCurrent.value);
-      expect(guildMax.value).toBe(result.projectedMax.value);
+      expect(result.projectedMax.value).toBe(
+        result.projectedCurrent.value! + result.extraMaxHp.value!,
+      );
     },
   );
 
@@ -86,24 +78,21 @@ describe('calculate', () => {
       expect(result.resetHp.value).toBe(resets * 1000);
       expect(result.futureDailyBottles).toBe(days * 510);
       expect(result.futurePackageBottles).toBe(days * 210);
+      const withoutPackage = calculate(
+        { ...config, buyPackage249: false },
+        new Date(2026, 9, day, hour, minute, second),
+      );
       expect(
-        result.scenarios.both.current.value! -
-          result.scenarios.noPackage.current.value!,
+        result.projectedCurrent.value! - withoutPackage.projectedCurrent.value!,
       ).toBe(days * 200 * 500);
       const withoutReset = calculate(
         { ...config, maxHpReset: '0' },
         new Date(2026, 9, day, hour, minute, second),
       );
-      for (const key of ['both', 'noDaily', 'noPackage', 'neither'] as const) {
-        expect(
-          result.scenarios[key].current.value! -
-            withoutReset.scenarios[key].current.value!,
-        ).toBe(resets * 1000);
-        expect(
-          result.scenarios[key].max.value! -
-            withoutReset.scenarios[key].max.value!,
-        ).toBe(resets * 1000);
-      }
+      for (const key of ['projectedCurrent', 'projectedMax'] as const)
+        expect(result[key].value! - withoutReset[key].value!).toBe(
+          resets * 1000,
+        );
       expect(config.maxHpReset).toBe('1000');
     },
   );
@@ -125,7 +114,7 @@ describe('calculate', () => {
     expect(result.totalBottleHp.value).toBeNull();
     expect(result.futureDailyBottles).toBe(1020);
     expect(result.futurePackageBottles).toBe(420);
-    expect(result.scenarios.both.current.value).toBeNull();
+    expect(result.projectedCurrent.value).toBeNull();
   });
 
   it('calculates resources two calendar days before the event', () => {
@@ -144,10 +133,29 @@ describe('calculate', () => {
     config.buyDailyDiamonds = false;
     const result = calculate(config, new Date(2026, 9, 16, 8));
     expect(result.totalBottles.value).toBe(2140);
-    expect(result.scenarios.neither.current.value).toBe(
-      result.projectedCurrent.value,
-    );
   });
+
+  it.each([
+    [27, 3_500_000],
+    [40, 5_000_000],
+  ] as const)(
+    'measures only the round milestone at max level %i',
+    (maxGuildLevel, hp) => {
+      const base = { ...createTestConfig(), maxGuildLevel };
+      const { target, projectedCurrent } = calculate(
+        base,
+        new Date(2026, 9, 16, 16),
+      );
+      const missing = Math.max(0, hp - projectedCurrent.value!);
+      expect(target.hp).toBe(hp);
+      expect(target.current).toEqual({
+        hp: missing,
+        bottles: Math.ceil(missing / 500),
+      });
+      const reached = calculate({ ...base, currentMerit: '9000000' });
+      expect(reached.target.max).toEqual({ hp: 0, bottles: 0 });
+    },
+  );
 
   it('calculates recovered HP from whole minutes', () => {
     const result = calculate(createTestConfig(), new Date(2026, 9, 16, 16, 30));

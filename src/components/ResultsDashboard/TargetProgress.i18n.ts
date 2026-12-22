@@ -2,8 +2,8 @@ import type { LocalizedText } from '../../i18n';
 
 export const targetProgressMessages = {
   targets: {
-    vi: 'Các mốc mục tiêu',
-    en: 'Target milestones',
+    vi: 'Mốc mục tiêu',
+    en: 'Target milestone',
     th: 'เป้าหมาย',
     id: 'Target pencapaian',
     zh: '目标里程碑',

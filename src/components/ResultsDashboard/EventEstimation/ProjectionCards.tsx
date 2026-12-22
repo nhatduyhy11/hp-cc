@@ -10,29 +10,20 @@ export function ProjectionCards() {
   const { result } = useCalculator();
   const t = useTranslation();
   const format = useFormat();
-  // The tip explains the breakdown; the big number is the projected total.
-  const cards: [TranslationKey, ResultWithFormula, number | null][] = [
-    [
-      'currentLevel',
-      result.projectionBreakdown.currentLevel,
-      result.projectedCurrent.value,
-    ],
-    [
-      'guildMax',
-      result.projectionBreakdown.guildMax,
-      result.projectedMax.value,
-    ],
+  const cards: [TranslationKey, ResultWithFormula][] = [
+    ['currentLevel', result.projectedCurrent],
+    ['guildMax', result.projectedMax],
   ];
 
   return (
     <div className={styles.projectionGrid}>
-      {cards.map(([labelKey, breakdown, value]) => (
+      {cards.map(([labelKey, projection]) => (
         <div key={labelKey} className={styles.projection} data-tip-row>
           <span>
-            {t(labelKey)} <FormulaTip result={breakdown} />
+            {t(labelKey)} <FormulaTip result={projection} />
           </span>
           <div className={styles.projectionValue}>
-            <strong>{format(value)}</strong>
+            <strong>{format(projection.value)}</strong>
             <small>HP</small>
           </div>
         </div>

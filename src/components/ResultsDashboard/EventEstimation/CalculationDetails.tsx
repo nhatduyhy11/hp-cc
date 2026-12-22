@@ -17,7 +17,7 @@ export function CalculationDetails() {
     ['bottleHp', result.totalBottleHp],
     ['hpReset', result.resetHp],
     ['hpRecovered', result.recoveryHp],
-    ['projectedExtra', result.projectionBreakdown.projectedExtra],
+    ['projectedExtra', result.projectedExtra],
   ];
 
   return (

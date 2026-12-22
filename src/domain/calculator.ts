@@ -7,7 +7,7 @@ import { calculateHpDischarge } from './calculations/hpDischarge';
 import type {
   CalculatorConfig,
   CalculatorResult,
-  ScenarioKey,
+  MaxGuildLevel,
   TargetGap,
 } from './types';
 import { parseNumericDraft } from './validation';
@@ -20,11 +20,13 @@ import {
   calculateRecoveryHp,
   calculateResetHp,
 } from './calculations/hpRecovery';
-import {
-  calculateProjection,
-  calculateProjectionBreakdown,
-  calculateScenarios,
-} from './calculations/eventHpEstimation';
+import { calculateProjection } from './calculations/eventHpEstimation';
+
+/** Each round has one milestone: the qualifier (27) 3.5M, the main round (40) 5M. */
+const TARGET_HP: Record<MaxGuildLevel, number> = {
+  27: 3_500_000,
+  40: 5_000_000,
+};
 
 function targetGap(target: number, total: number | null): TargetGap {
   if (total === null) return { hp: null, bottles: null };
@@ -78,44 +80,18 @@ export function calculate(
     hoursRemaining,
   });
 
-  // Comparisons always use the baseline with both purchases enabled.
-  const fullBottleHp =
-    config.buyPackage249 && config.buyDailyDiamonds
-      ? totalBottleHp
-      : calculateBottleResources({
-          currentBottles,
-          daysRemaining,
-          buyPackage249: true,
-          buyDailyDiamonds: true,
-        }).totalBottleHp;
-  const baseline = calculateProjection({
-    merit,
-    currentHp,
-    hpBackup,
-    bottleHp: fullBottleHp.value,
-    resetHp: resetHp.value,
-    recoveryHp: recoveryHp.value,
-  });
-  const scenarios = calculateScenarios(baseline, extraMaxHp, daysRemaining);
-  const selectedScenario: ScenarioKey = config.buyPackage249
-    ? config.buyDailyDiamonds
-      ? 'both'
-      : 'noDaily'
-    : config.buyDailyDiamonds
-      ? 'noPackage'
-      : 'neither';
-  const { current: projectedCurrent, max: projectedMax } =
-    scenarios[selectedScenario];
-  const projectionBreakdown = calculateProjectionBreakdown({
-    merit,
-    currentHp,
-    hpBackup,
-    bottleHp: totalBottleHp.value,
-    resetHp: resetHp.value,
-    recoveryHp: recoveryHp.value,
-    extraMaxHp: extraMaxHp.value,
-    extraMaxBottles,
-  });
+  const { projectedExtra, projectedCurrent, projectedMax } =
+    calculateProjection({
+      merit,
+      currentHp,
+      hpBackup,
+      bottleHp: totalBottleHp.value,
+      resetHp: resetHp.value,
+      recoveryHp: recoveryHp.value,
+      extraMaxHp: extraMaxHp.value,
+      extraMaxBottles,
+    });
+  const targetHp = TARGET_HP[config.maxGuildLevel];
 
   return {
     finalWindowMinutes,
@@ -132,23 +108,16 @@ export function calculate(
     totalBottleHp,
     extraMaxBottles,
     extraMaxHp,
+    projectedExtra,
     projectedCurrent,
     projectedMax,
-    projectionBreakdown,
     hoursToFill,
     dischargeHours,
     dischargeHp,
-    selectedScenario,
-    scenarios,
-    targets: {
-      '3500000': {
-        current: targetGap(3_500_000, projectedCurrent.value),
-        max: targetGap(3_500_000, projectedMax.value),
-      },
-      '5000000': {
-        current: targetGap(5_000_000, projectedCurrent.value),
-        max: targetGap(5_000_000, projectedMax.value),
-      },
+    target: {
+      hp: targetHp,
+      current: targetGap(targetHp, projectedCurrent.value),
+      max: targetGap(targetHp, projectedMax.value),
     },
   };
 }

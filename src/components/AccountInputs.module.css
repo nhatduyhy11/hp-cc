@@ -7,13 +7,26 @@
 }
 .accountGrid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 16px;
+}
+/* Five inputs: three on the first row, two wider ones below */
+.accountGrid > * {
+  grid-column: span 2;
+}
+.accountGrid > :nth-child(n + 4) {
+  grid-column: span 3;
 }
 
 @media (max-width: 1020px) {
   .accountGrid {
     grid-template-columns: 1fr 1fr;
+  }
+  .accountGrid > :nth-child(n) {
+    grid-column: auto;
+  }
+  .accountGrid > :last-child {
+    grid-column: 1 / -1;
   }
 }
 

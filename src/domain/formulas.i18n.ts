@@ -44,13 +44,6 @@ export const formulaMessages = {
     id: 'gratis',
     zh: '免费',
   },
-  scenarioTotalFormula: {
-    vi: 'Chiến công + Máu hiện tại + HP dự trữ + HP từ bình + HP reset + Tổng HP hồi',
-    en: 'Merit + Current HP + HP backup + HP from batteries + HP reset + Total HP recovered',
-    th: 'แต้มผลงาน + HP ปัจจุบัน + HP สำรอง + HP จากขวด + HP จากการรีเซ็ต + HP รวมที่ฟื้นฟู',
-    id: 'Merit + HP saat ini + Cadangan HP + HP dari botol + HP reset + Total HP pulih',
-    zh: '战功 + 当前 HP + 储备 HP + 药瓶 HP + 重置 HP + 恢复的总 HP',
-  },
   projectedExtraFormula: {
     vi: 'Tổng HP từ bình + HP reset + Tổng HP hồi tới ngày kết thúc',
     en: 'Total HP from batteries + HP reset + Total HP recovered by event end',

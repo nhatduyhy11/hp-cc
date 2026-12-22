@@ -1,0 +1,71 @@
+.dischargeCard {
+  padding: 22px 24px 24px;
+}
+.dischargeCard label input {
+  font-variant-numeric: tabular-nums;
+}
+.optional {
+  margin-left: 4px;
+  padding: 3px 7px;
+  border-radius: 10px;
+  color: #68736e;
+  background: #e8ece7;
+  font-size: 0.58rem;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+.warning {
+  margin: 8px 0 0;
+  padding: 8px 10px;
+  border-radius: 8px;
+  color: #9a3c1f;
+  background: var(--orange-soft);
+  font-size: 0.7rem;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.rows {
+  margin-top: 12px;
+}
+.rows > div {
+  min-height: 38px;
+  padding: 8px 2px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 1px solid var(--line);
+}
+.rows span {
+  color: #52625b;
+  font-size: 0.72rem;
+}
+.rows strong {
+  text-align: right;
+  font-size: 0.82rem;
+  font-variant-numeric: tabular-nums;
+}
+.rows small {
+  color: #68736e;
+  font-size: 0.65rem;
+}
+/* HP to discharge is the number to act on. */
+.rows > div:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+.rows > div:last-child > span {
+  color: var(--ink);
+  font-weight: 800;
+}
+.rows > div:last-child strong {
+  color: var(--primary);
+  font-size: 1.15rem;
+}
+
+@media (max-width: 760px) {
+  .dischargeCard {
+    padding: 19px 16px;
+  }
+}

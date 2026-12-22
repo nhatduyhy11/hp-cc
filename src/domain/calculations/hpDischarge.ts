@@ -19,8 +19,9 @@ export function calculateHpDischarge({
   recoveryRate,
   hoursRemaining,
 }: HpDischargeInputs) {
+  // A reserve above its limit is a typo, so the results stay unknown.
   const hoursToFillValue =
-    hpBackup === null || recoveryLimit === null
+    hpBackup === null || recoveryLimit === null || hpBackup > recoveryLimit
       ? null
       : Math.floor(
           (recoveryLimit - hpBackup) / (recoveryRate * MINUTES_PER_HOUR),
