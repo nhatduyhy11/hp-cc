@@ -50,6 +50,13 @@ export const parameterPanelMessages = {
     id: 'Bulan berikutnya',
     zh: '下个月',
   },
+  customEndDate: {
+    vi: 'Tự chọn ngày kết thúc',
+    en: 'Choose the end date manually',
+    th: 'เลือกวันที่สิ้นสุดเอง',
+    id: 'Pilih tanggal berakhir sendiri',
+    zh: '自选结束日期',
+  },
   endsAt: {
     vi: 'Kết thúc lúc 22:00',
     en: 'Ends at 22:00',

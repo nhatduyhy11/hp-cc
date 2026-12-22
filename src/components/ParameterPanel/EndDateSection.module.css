@@ -16,6 +16,22 @@
   text-align: right;
 }
 
+.customToggle {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #35413c;
+  font-size: 0.73rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.customToggle input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--primary);
+}
+
 /* Countdown to the final day */
 .timePanel {
   padding: 13px 14px;

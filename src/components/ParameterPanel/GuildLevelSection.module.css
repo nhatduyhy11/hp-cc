@@ -4,6 +4,9 @@
   gap: 10px;
   margin: 17px 0 4px;
 }
+.fieldGrid.single {
+  grid-template-columns: 1fr;
+}
 /* Labels share the top line, inputs share the bottom line, even when one
    label wraps. */
 .fieldGrid > label {

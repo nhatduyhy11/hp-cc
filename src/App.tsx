@@ -6,6 +6,7 @@ import { ResultsDashboard } from './components/ResultsDashboard';
 import { useCalculatorProfiles } from './hooks/useCalculatorProfiles';
 import { useCalculatorInputHandlers } from './hooks/useCalculatorInputHandlers';
 import { calculate } from './domain/calculator';
+import { resolveSchedule } from './domain/validation';
 import { useNow } from './hooks/useNow';
 import { useTranslation } from './context/LocaleContext';
 import { CalculatorProvider } from './context/CalculatorContext';
@@ -18,7 +19,7 @@ export default function App() {
   const {
     profiles,
     activeId,
-    activeConfig,
+    activeConfig: storedConfig,
     saveStatus,
     updateActive,
     saveCurrentProfile,
@@ -27,6 +28,11 @@ export default function App() {
     renameProfile,
     deleteProfile,
   } = useCalculatorProfiles();
+  const now = useNow();
+  const activeConfig = useMemo(
+    () => resolveSchedule(storedConfig, now),
+    [storedConfig, now],
+  );
   const {
     handleNumericChange,
     handleParameterChange,
@@ -35,7 +41,6 @@ export default function App() {
     dismissBackupNotice,
   } = useCalculatorInputHandlers(activeConfig, updateActive);
 
-  const now = useNow();
   const t = useTranslation();
   const result = useMemo(
     () => calculate(activeConfig, now),

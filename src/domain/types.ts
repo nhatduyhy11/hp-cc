@@ -14,6 +14,8 @@ export interface CalculatorConfig {
   recoveryLimit: string;
   guildLevel: string;
   maxGuildLevel: MaxGuildLevel;
+  /** Off: endDate only identifies the event week and the round is automatic. */
+  customEndDate: boolean;
   endDate: string;
   recoveryRate: number;
   buyPackage249: boolean;
