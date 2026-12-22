@@ -1,4 +1,9 @@
-import type { CalculatorConfig, NumericField } from './types';
+import { parseLocalDate } from '../shared/date';
+import {
+  maxGuildLevelForDate,
+  resolveWeekRound,
+} from './calculations/eventSchedule';
+import type { CalculatorConfig, MaxGuildLevel, NumericField } from './types';
 
 export function parseNumericDraft(raw: string): number | null {
   const value = raw.trim();
@@ -40,16 +45,58 @@ export function normalizeConfigField(
   return { config: next, backupClamped };
 }
 
-/** Lowers the current guild level when a smaller max guild level is chosen. */
+function capGuildLevel(guildLevel: string, max: MaxGuildLevel): string {
+  const level = parseNumericDraft(guildLevel);
+  return level !== null && level > max ? String(max) : guildLevel;
+}
+
+/**
+ * Config to calculate and display right now. In week mode the end date and max
+ * guild level follow the clock instead of the stored values.
+ */
+export function resolveSchedule(
+  config: CalculatorConfig,
+  now: Date,
+): CalculatorConfig {
+  if (config.customEndDate) return config;
+  const round = resolveWeekRound(config.endDate, now);
+  return {
+    ...config,
+    ...round,
+    // Only cap after the round itself changed, so typing is still capped on blur.
+    guildLevel:
+      round.maxGuildLevel < config.maxGuildLevel
+        ? capGuildLevel(config.guildLevel, round.maxGuildLevel)
+        : config.guildLevel,
+  };
+}
+
+/**
+ * Completes a parameter edit made on a resolved config: picks the round for a
+ * new week or date, and lowers the guild level when the max drops below it.
+ */
 export function applyParameterPatch(
   config: CalculatorConfig,
   patch: Partial<CalculatorConfig>,
+  now = new Date(),
 ): Partial<CalculatorConfig> {
   const next = { ...patch };
-  if (next.maxGuildLevel !== undefined) {
-    const currentLevel = parseNumericDraft(config.guildLevel);
-    if (currentLevel !== null && currentLevel > next.maxGuildLevel)
-      next.guildLevel = String(next.maxGuildLevel);
+  if (patch.endDate !== undefined || patch.customEndDate !== undefined) {
+    const { customEndDate, endDate, maxGuildLevel } = { ...config, ...patch };
+    if (customEndDate) {
+      const date = parseLocalDate(endDate);
+      next.endDate = endDate;
+      next.maxGuildLevel =
+        patch.maxGuildLevel ??
+        (date ? maxGuildLevelForDate(date) : maxGuildLevel);
+    } else {
+      Object.assign(next, resolveWeekRound(endDate, now));
+    }
   }
+  if (next.maxGuildLevel !== undefined)
+    next.guildLevel = capGuildLevel(
+      next.guildLevel ?? config.guildLevel,
+      next.maxGuildLevel,
+    );
   return next;
 }

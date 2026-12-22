@@ -19,6 +19,7 @@ export function createDefaultFormValue(
     recoveryLimit: '949912',
     guildLevel: '40',
     maxGuildLevel: 40,
+    customEndDate: false,
     endDate: DEFAULT_END_DATE,
     recoveryRate: 320,
     buyPackage249: true,

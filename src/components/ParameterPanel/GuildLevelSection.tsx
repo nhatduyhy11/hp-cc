@@ -1,5 +1,6 @@
 import { useCalculator } from '../../context/CalculatorContext';
 import { useFormat, useTranslation } from '../../context/LocaleContext';
+import { cx } from '../../shared/cx';
 import { GuideBadge } from '../Guide';
 import type { SectionProps } from './shared';
 import shared from '../shared.module.css';
@@ -9,7 +10,7 @@ interface GuildLevelSectionProps extends SectionProps {
   onGuildBlur: () => void;
 }
 
-/** Current / max guild level inputs and the extra resources gained at max level. */
+/** Current guild level, max level (custom end date only) and the extra resources gained at max level. */
 export function GuildLevelSection({
   onChange,
   bindHint,
@@ -21,7 +22,9 @@ export function GuildLevelSection({
 
   return (
     <>
-      <div className={styles.fieldGrid}>
+      <div
+        className={cx(styles.fieldGrid, !config.customEndDate && styles.single)}
+      >
         <label className={shared.field} {...bindHint('guildLevel')}>
           <span>
             {t('currentGuildLevel')}
@@ -34,18 +37,22 @@ export function GuildLevelSection({
             onBlur={onGuildBlur}
           />
         </label>
-        <label className={shared.field}>
-          <span>{t('maxGuildLevel')}</span>
-          <select
-            value={config.maxGuildLevel}
-            onChange={(event) =>
-              onChange({ maxGuildLevel: Number(event.target.value) as 27 | 40 })
-            }
-          >
-            <option value={27}>{t('qualifierRound')} (27)</option>
-            <option value={40}>{t('officialRound')} (40)</option>
-          </select>
-        </label>
+        {config.customEndDate && (
+          <label className={shared.field}>
+            <span>{t('maxGuildLevel')}</span>
+            <select
+              value={config.maxGuildLevel}
+              onChange={(event) =>
+                onChange({
+                  maxGuildLevel: Number(event.target.value) as 27 | 40,
+                })
+              }
+            >
+              <option value={27}>{t('qualifierRound')} (27)</option>
+              <option value={40}>{t('officialRound')} (40)</option>
+            </select>
+          </label>
+        )}
       </div>
 
       <div className={styles.statBlock}>

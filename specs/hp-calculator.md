@@ -62,10 +62,11 @@ Chi tiết hành vi đã xác nhận:
 ## Tham số đã xác nhận
 
 - Level bang hiện tại: người dùng nhập.
-- Level bang tối đa: dropdown chỉ có hai option `27` và `40`.
+- Mặc định người dùng chọn tuần sự kiện (thứ 2–chủ nhật) trên popup lịch, mỗi hàng tuần là một lựa chọn và được highlight cả hàng; app tự chọn vòng theo giờ thiết bị: đến hết thứ 4 là Vòng Loại (kết thúc 22:00 thứ 4, level tối đa `27`); từ 00:00 thứ 5 là Vòng Chính Thức (kết thúc 22:00 chủ nhật, level tối đa `40`). Tuần tương lai bắt đầu ở Vòng Loại; tuần đã qua tự chuyển về tuần hiện tại. Ô level bang tối đa được ẩn.
+- Checkbox `Tự chọn ngày kết thúc` (lưu theo config, mặc định tắt) chuyển sang date picker và hiện lại dropdown level bang tối đa `27`/`40`. Đổi ngày sẽ tự chọn level tối đa theo thứ (thứ 2–4: `27`, thứ 5–chủ nhật: `40`), người dùng vẫn sửa lại được.
 - Có bảng lookup ánh xạ level bang sang tổng số bình tích lũy tại level đó; xem bảng bên dưới.
 - Quy đổi bình sang HP: `1 bình = 500 HP`.
-- Sự kiện kết thúc thực tế lúc `22:00`; mốc dùng để tính projection là `20:00` của ngày kết thúc theo múi giờ cục bộ của thiết bị/trình duyệt. Ngày kết thúc được chỉnh bằng date picker và lưu theo config.
+- Sự kiện kết thúc thực tế lúc `22:00`; mốc dùng để tính projection là `20:00` của ngày kết thúc theo múi giờ cục bộ của thiết bị/trình duyệt. Ngày kết thúc lấy từ tuần đã chọn hoặc date picker và lưu theo config.
 - Level bang hiện tại là số nguyên không âm và không được lớn hơn level bang tối đa. Khi blur, trim khoảng trắng, làm tròn xuống và clamp vào khoảng từ `0` đến level tối đa. Khi đổi level tối đa xuống thấp hơn level hiện tại, tự clamp level hiện tại về level tối đa mới.
 
 ### Lookup bình theo level bang
@@ -120,7 +121,7 @@ Chi tiết hành vi đã xác nhận:
 
 Các tham số dưới đây đã xác nhận về ý nghĩa:
 
-- Ngày chung kết / ngày kết thúc sự kiện: chỉnh bằng date picker.
+- Ngày kết thúc sự kiện: suy ra từ tuần đã chọn, hoặc chỉnh bằng date picker khi bật `Tự chọn ngày kết thúc`.
 - Giới hạn dự trữ HP: input account.
 - Bình thêm khi bang đạt max level, tính từ lookup level bang.
 - Tốc độ hồi HP (ảnh ghi đơn vị HP/phút; option ban đầu được yêu cầu là `320`).

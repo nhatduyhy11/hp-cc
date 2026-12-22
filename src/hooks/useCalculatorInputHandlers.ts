@@ -18,7 +18,8 @@ export function useCalculatorInputHandlers(
   const normalizeField = (field: NumericField) => {
     const { config: next, backupClamped } = normalizeConfigField(config, field);
     if (backupClamped) setShowBackupNotice(true);
-    updateConfig(next);
+    // The config is resolved for the current time; store only what blur may change.
+    updateConfig({ [field]: next[field], hpBackup: next.hpBackup });
   };
 
   const handleParameterChange = (patch: Partial<CalculatorConfig>) =>

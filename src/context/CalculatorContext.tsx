@@ -4,6 +4,7 @@ import type { CalculatorConfig, CalculatorResult } from '../domain/types';
 interface CalculatorContextValue {
   config: CalculatorConfig;
   result: CalculatorResult;
+  now: Date;
 }
 
 const CalculatorContext = createContext<CalculatorContextValue | null>(null);
@@ -15,9 +16,10 @@ interface CalculatorProviderProps extends CalculatorContextValue {
 export function CalculatorProvider({
   config,
   result,
+  now,
   children,
 }: CalculatorProviderProps) {
-  const value = useMemo(() => ({ config, result }), [config, result]);
+  const value = useMemo(() => ({ config, result, now }), [config, result, now]);
   return (
     <CalculatorContext.Provider value={value}>
       {children}
