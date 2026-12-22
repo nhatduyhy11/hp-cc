@@ -20,23 +20,22 @@ Cấu hình: [Đổi tên] [Lưu] | [1 •] [2] [+]    [VN] [EN] [TH] [ID] [中�
 Trạng thái lưu: Đã lưu trên trình duyệt / Chưa lưu thay đổi / Không thể lưu
 
 CỘT TRÁI                          CỘT PHẢI
-THAM SỐ [Thu gọn]                 DỮ LIỆU ACCOUNT                                  01
-Kết thúc [DD/MM/YYYY] · 20:00      Chiến công [939136]  Max HP reset/ngày [234910]  Máu hiện tại [0]
-Còn — giờ (— ngày)                HP dự trữ [374620]   Số bình [3499] [i]
-Lv hiện tại [27]
-Lv tối đa [27 v]                  DỰ KIẾN ĐẾN CUỐI EVENT                           02
-Hồi HP/phút [320 v]                 ▸ CHI TIẾT TÍNH TOÁN
-Bình thêm khi bang max —
-                                  Level hiện tại — HP      Bang max level — HP [i]
+THAM SỐ [Thu gọn]                 DỮ LIỆU ACCOUNT                                             01
+Tuần sự kiện [21/12 – 27/12]      Chiến công [939136]  Max HP reset/ngày [234910]  Máu hiện tại [0]
+[ ] Tự chọn ngày kết thúc         HP dự trữ [374620]             Số bình [3499]
+Còn — giờ — phút (— ngày)
+Lv hiện tại [27]  Lv tối đa: 27   DỰ KIẾN ĐẾN CUỐI EVENT                                      02
+Bình / HP thêm khi bang max —       ▸ CHI TIẾT TÍNH TOÁN
+Hồi HP/phút [320 v]               Level hiện tại — HP [i]        Bang max level — HP [i]
 1 bình = 500 HP
-[x] Nạp gói 249
-[x] Mua đủ 5 lượt Daily bằng KC
-Daily: 60 + 90 × 5 bình/ngày      MỐC MỤC TIÊU                 03   XẢ HP DỰ TRỮ (tùy chọn)      04
-Gói 249: 200 + 10 bình/ngày      MỐC 3.5M hoặc 5M (theo vòng)      Giới hạn dự trữ [912584]
-                                  Level hiện tại | Bang max         Hồi đầy dự trữ     — giờ
-                                  HP thiếu —     | —                Thời gian cần xả   — giờ
-                                  Bình thiếu —   | —                HP cần xả          — HP
+Daily: 60 + 90 × 5 bình/ngày      MỐC MỤC TIÊU             03    XẢ HP DỰ TRỮ (tùy chọn)      04
+Gói 249: 200 + 10 bình/ngày       MỐC 3.5M hoặc 5M (theo vòng)   Giới hạn dự trữ [912584]
+[x] Nạp gói 249                   Level hiện tại | Bang max      Hồi đầy dự trữ     — giờ [i]
+[x] Mua đủ 5 lượt Daily bằng KC   HP thiếu —     | —             Thời gian cần xả   — giờ [i]
+20:00–22:00 ngày cuối: — HP       Bình thiếu —   | —             HP cần xả          — HP [i]
 ```
+
+Bấm ô tuần mở popup lịch, mỗi hàng thứ 2–chủ nhật là một lựa chọn và được highlight cả hàng. Lv tối đa là text tính sẵn kèm tên vòng. Khi bật `Tự chọn ngày kết thúc`, ô tuần đổi thành `Ngày kết thúc [DD/MM/YYYY]` và Lv tối đa đổi thành dropdown `[Vòng Loại (27) v]`.
 
 Khi thu gọn tham số, nút `[Mở tham số]` nằm trước dữ liệu account; vùng chính dùng toàn bộ chiều rộng. Thứ tự các vùng kết quả giữ nguyên.
 
@@ -54,11 +53,12 @@ Phát triển bởi bang Hunter[517]
 Trạng thái lưu
 
 THAM SỐ [Thu gọn]
-Ngày kết thúc [DD/MM/YYYY] · 20:00
-Còn — giờ (— ngày)
-Lv hiện tại [27] · Lv tối đa [27 v]
+Tuần sự kiện [21/12 – 27/12]
+[ ] Tự chọn ngày kết thúc
+Còn — giờ — phút (— ngày)
+Lv hiện tại [27] · Lv tối đa: 27
+Bình / HP thêm khi bang max —
 Hồi HP/phút [320 v]
-Bình thêm khi bang max —
 1 bình = 500 HP
 [x] Nạp gói 249
 [x] Mua đủ 5 lượt Daily bằng KC
