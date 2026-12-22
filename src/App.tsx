@@ -43,7 +43,7 @@ export default function App() {
   );
 
   return (
-    <CalculatorProvider config={activeConfig} result={result}>
+    <CalculatorProvider config={activeConfig} result={result} now={now}>
       <div className={styles.appShell}>
         <Header
           profiles={profiles}

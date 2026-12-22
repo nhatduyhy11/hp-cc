@@ -11,7 +11,7 @@ import type { Locale } from '../domain/types';
 import { translator } from '../i18n';
 import { loadLocale, saveLocale } from '../storage';
 
-const numberLocales: Record<Locale, string> = {
+const localeTags: Record<Locale, string> = {
   vi: 'vi-VN',
   en: 'en-US',
   th: 'th-TH',
@@ -25,7 +25,7 @@ function useLocaleState() {
   const t = useMemo(() => translator(locale), [locale]);
   const numberFormat = useMemo(
     () =>
-      new Intl.NumberFormat(numberLocales[locale], {
+      new Intl.NumberFormat(localeTags[locale], {
         maximumFractionDigits: 0,
       }),
     [locale],
@@ -38,6 +38,12 @@ function useLocaleState() {
     [numberFormat, t],
   );
 
+  const formatDate = useCallback(
+    (date: Date, options: Intl.DateTimeFormatOptions) =>
+      new Intl.DateTimeFormat(localeTags[locale], options).format(date),
+    [locale],
+  );
+
   useEffect(() => {
     document.documentElement.lang = locale;
     document.title = t('appTitle');
@@ -48,7 +54,7 @@ function useLocaleState() {
     saveLocale(nextLocale);
   };
 
-  return { locale, changeLocale, t, format };
+  return { locale, changeLocale, t, format, formatDate };
 }
 
 type LocaleContextValue = ReturnType<typeof useLocaleState>;
