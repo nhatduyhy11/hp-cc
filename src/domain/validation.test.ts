@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { createDefaultFormValue } from './defaultFormValue';
 import {
   applyParameterPatch,
-  normalizeConfigField,
+  normalizeField,
   resolveSchedule,
 } from './validation';
 
@@ -14,44 +14,20 @@ const createTestConfig = () => ({
   maxGuildLevel: 27 as const,
 });
 
-describe('normalizeConfigField', () => {
+describe('normalizeField', () => {
   it('normalizes the field text', () => {
     const config = { ...createTestConfig(), currentHp: ' 12.7 ' };
-    expect(normalizeConfigField(config, 'currentHp').config.currentHp).toBe(
-      '12',
-    );
+    expect(normalizeField(config, 'currentHp')).toBe('12');
   });
 
   it('caps guild level at the max guild level', () => {
     const config = { ...createTestConfig(), guildLevel: '35' };
-    expect(normalizeConfigField(config, 'guildLevel').config.guildLevel).toBe(
-      '27',
-    );
+    expect(normalizeField(config, 'guildLevel')).toBe('27');
   });
 
-  it.each(['hpBackup', 'recoveryLimit'] as const)(
-    'caps HP backup at the recovery limit on %s blur',
-    (field) => {
-      const config = { ...createTestConfig(), hpBackup: '900' };
-      const result = normalizeConfigField(config, field);
-      expect(result.config.hpBackup).toBe('500');
-      expect(result.backupClamped).toBe(true);
-    },
-  );
-
-  it('leaves a valid backup alone', () => {
-    const result = normalizeConfigField(createTestConfig(), 'hpBackup');
-    expect(result.config.hpBackup).toBe('100');
-    expect(result.backupClamped).toBe(false);
-  });
-
-  it('skips the cap while either value is unparsable', () => {
-    const config = {
-      ...createTestConfig(),
-      hpBackup: '900',
-      recoveryLimit: 'x',
-    };
-    expect(normalizeConfigField(config, 'hpBackup').backupClamped).toBe(false);
+  it('keeps an HP backup above the recovery limit', () => {
+    const config = { ...createTestConfig(), hpBackup: '900' };
+    expect(normalizeField(config, 'hpBackup')).toBe('900');
   });
 });
 

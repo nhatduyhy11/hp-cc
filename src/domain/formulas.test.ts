@@ -184,6 +184,10 @@ describe('calculation formulas', () => {
     expect(missingReserve.dischargeHours.value).toBeNull();
     expect(missingReserve.dischargeHp.formatFormula(plain)).toContain('= — HP');
     expect(missingReserve.projectedCurrent.value).toBe(1726000);
+    const overLimit = calculate({ ...config, recoveryLimit: '299' }, now);
+    expect(overLimit.hoursToFill.value).toBeNull();
+    expect(overLimit.dischargeHp.value).toBeNull();
+    expect(overLimit.projectedCurrent.value).toBe(1726000);
     const missingGuild = calculate({ ...config, guildLevel: '' }, now);
     expect(missingGuild.extraMaxHp.formatFormula(plain)).toBe(
       '+— HP (— batteries)',

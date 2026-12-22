@@ -29,4 +29,11 @@ export const hpDischargeMessages = {
     id: 'Tidak perlu',
     zh: '无需消耗',
   },
+  backupOverLimit: {
+    vi: 'HP dự trữ (A4) đang lớn hơn giới hạn. Kiểm tra lại A4 hoặc A6.',
+    en: 'HP backup (A4) is above the limit. Check A4 or A6.',
+    th: 'HP สำรอง (A4) มากกว่าขีดจำกัด โปรดตรวจสอบ A4 หรือ A6',
+    id: 'Cadangan HP (A4) melebihi batas. Periksa A4 atau A6.',
+    zh: '储备 HP（A4）超过上限，请检查 A4 或 A6。',
+  },
 } as const satisfies Record<string, LocalizedText>;

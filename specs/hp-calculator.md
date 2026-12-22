@@ -33,7 +33,7 @@ Mọi input là số nguyên không âm. Ô input hiển thị số dạng chữ
 
 Default hard-code của config đầu tiên: Current Merit `0`, Max HP reset/day `237300`, Current HP `237469`, HP backup `31842`, số bình hiện tại `2000`, giới hạn dự trữ `949876`, level bang hiện tại `0`, level bang tối đa `27` và ngày kết thúc `18/10/2026`. Các giá trị khác trong ảnh chỉ là dữ liệu đối chiếu công thức, không mặc nhiên là default.
 
-`HP backup` không được lớn hơn `Giới hạn dự trữ HP`. Khi blur, nếu người dùng nhập HP backup lớn hơn giới hạn, hoặc hạ giới hạn xuống thấp hơn HP backup hiện tại, hệ thống clamp HP backup về đúng giới hạn và hiển thị popup lỗi để giải thích việc điều chỉnh.
+`HP backup` không được lớn hơn `Giới hạn dự trữ HP`. Nếu lớn hơn, app không tự sửa giá trị đã nhập mà hiển thị cảnh báo trong section `Xả HP dự trữ`; thời gian hồi đầy, thời gian cần xả và HP cần xả hiển thị `—` cho tới khi sửa. Các tổng dự kiến và mốc mục tiêu vẫn tính theo HP backup đã nhập.
 
 ## Lưu nhiều config trên trình duyệt
 

@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import type { ResultWithFormula } from '../../domain/resultWithFormula';
 import type { NumericField } from '../../domain/types';
+import { parseNumericDraft } from '../../domain/validation';
 import type { TranslationKey } from '../../i18n';
 import { useCalculator } from '../../context/CalculatorContext';
 import { useFormat, useTranslation } from '../../context/LocaleContext';
@@ -22,6 +23,9 @@ export function HpDischarge({ onChange, onBlur }: HpDischargeProps) {
   const format = useFormat();
   const hint = useGuideFocusHint();
 
+  const backup = parseNumericDraft(config.hpBackup);
+  const limit = parseNumericDraft(config.recoveryLimit);
+  const overLimit = backup !== null && limit !== null && backup > limit;
   const { hoursToFill, dischargeHours, dischargeHp } = result;
   const nothingToDischarge =
     dischargeHours.value !== null && dischargeHours.value <= 0;
@@ -71,6 +75,9 @@ export function HpDischarge({ onChange, onBlur }: HpDischargeProps) {
           placeholder={t('inputHint')}
         />
       </label>
+      <div role="status">
+        {overLimit && <p className={styles.warning}>{t('backupOverLimit')}</p>}
+      </div>
       <div className={styles.rows}>
         {rows.map(([labelKey, formula, value]) => (
           <div key={labelKey} data-tip-row>

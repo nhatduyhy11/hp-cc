@@ -121,5 +121,5 @@ Accordion mặc định **thu gọn khi tải trang**, mở/đóng bằng chuộ
 - Số kết quả có phân tách hàng nghìn theo ngôn ngữ; số trong ô nhập không có dấu phân tách. Đơn vị HP, bình và giờ thể hiện rõ.
 - Tooltip hiển thị khi trỏ chuột hoặc focus vào `[i]`. Tooltip số bình hiện tại giải thích snapshot đã gồm mọi nguồn đã nhận; dự báo chỉ cộng phần tương lai. Tooltip bang max giải thích phần chênh lệch thưởng, tránh cộng lại phần đã nhận.
 - Hai checkbox nạp gói 249 và mua Daily bằng kim cương độc lập, tác động đến tổng dự kiến và mốc mục tiêu. Các nguồn bình và công thức tuân theo tài liệu nghiệp vụ.
-- Khi nhập, giữ nguyên chuỗi đang sửa; kết quả phụ thuộc hiện `—` nếu chưa parse được. Khi blur, chuẩn hóa số theo quy tắc nghiệp vụ. HP dự trữ vượt giới hạn được điều chỉnh về giới hạn và có popup giải thích.
+- Khi nhập, giữ nguyên chuỗi đang sửa; kết quả phụ thuộc hiện `—` nếu chưa parse được. Khi blur, chuẩn hóa số theo quy tắc nghiệp vụ. HP dự trữ vượt giới hạn không bị tự sửa mà có cảnh báo trong section xả HP.
 - Thiếu dữ liệu thì hiển thị `—`; không dùng số minh họa làm kết quả.

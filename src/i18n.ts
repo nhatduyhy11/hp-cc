@@ -1,6 +1,5 @@
 import type { Locale } from './domain/types';
 import { formulaMessages } from './domain/formulas.i18n';
-import { appMessages } from './App.i18n';
 import { headerMessages } from './components/Header/Header.i18n';
 import { parameterPanelMessages } from './components/ParameterPanel/ParameterPanel.i18n';
 import { accountInputsMessages } from './components/AccountInputs.i18n';
@@ -148,7 +147,6 @@ const commonMessages = {
 export const messageSources = [
   commonMessages,
   formulaMessages,
-  appMessages,
   headerMessages,
   parameterPanelMessages,
   accountInputsMessages,
@@ -162,7 +160,6 @@ export const messageSources = [
 export const messages = {
   ...commonMessages,
   ...formulaMessages,
-  ...appMessages,
   ...headerMessages,
   ...parameterPanelMessages,
   ...accountInputsMessages,
