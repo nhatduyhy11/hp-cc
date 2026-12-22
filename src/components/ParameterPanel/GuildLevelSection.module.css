@@ -4,13 +4,23 @@
   gap: 10px;
   margin: 17px 0 4px;
 }
-.fieldGrid.single {
-  grid-template-columns: 1fr;
-}
 /* Labels share the top line, inputs share the bottom line, even when one
    label wraps. */
-.fieldGrid > label {
+.fieldGrid > * {
   grid-template-rows: 1fr auto;
+}
+/* Read-only value, as tall as the input next to it */
+.maxLevel {
+  height: 42px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--primary);
+  line-height: 1.2;
+}
+.maxLevel strong {
+  font-size: 1.25rem;
+  font-weight: 850;
 }
 
 .statBlock {

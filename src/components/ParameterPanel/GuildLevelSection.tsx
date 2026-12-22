@@ -1,6 +1,6 @@
+import { QUALIFIER_MAX_LEVEL } from '../../domain/calculations/eventSchedule';
 import { useCalculator } from '../../context/CalculatorContext';
 import { useFormat, useTranslation } from '../../context/LocaleContext';
-import { cx } from '../../shared/cx';
 import { GuideBadge } from '../Guide';
 import type { SectionProps } from './shared';
 import shared from '../shared.module.css';
@@ -10,7 +10,7 @@ interface GuildLevelSectionProps extends SectionProps {
   onGuildBlur: () => void;
 }
 
-/** Current guild level, max level (custom end date only) and the extra resources gained at max level. */
+/** Current guild level, max level (editable with a custom end date) and the extra resources gained at it. */
 export function GuildLevelSection({
   onChange,
   bindHint,
@@ -22,9 +22,7 @@ export function GuildLevelSection({
 
   return (
     <>
-      <div
-        className={cx(styles.fieldGrid, !config.customEndDate && styles.single)}
-      >
+      <div className={styles.fieldGrid}>
         <label className={shared.field} {...bindHint('guildLevel')}>
           <span>
             {t('currentGuildLevel')}
@@ -37,7 +35,7 @@ export function GuildLevelSection({
             onBlur={onGuildBlur}
           />
         </label>
-        {config.customEndDate && (
+        {config.customEndDate ? (
           <label className={shared.field}>
             <span>{t('maxGuildLevel')}</span>
             <select
@@ -52,6 +50,22 @@ export function GuildLevelSection({
               <option value={40}>{t('officialRound')} (40)</option>
             </select>
           </label>
+        ) : (
+          <div className={shared.field}>
+            <span>{t('maxGuildLevel')}</span>
+            <output className={styles.maxLevel}>
+              <strong>{config.maxGuildLevel}</strong>
+              <span>
+                (
+                {t(
+                  config.maxGuildLevel === QUALIFIER_MAX_LEVEL
+                    ? 'qualifierRound'
+                    : 'officialRound',
+                )}
+                )
+              </span>
+            </output>
+          </div>
         )}
       </div>
 
