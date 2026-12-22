@@ -1,6 +1,5 @@
 import { useTranslation } from '../../../context/LocaleContext';
 import { cx } from '../../../shared/cx';
-import { ScenarioComparison } from '../ScenarioComparison';
 import { CalculationDetails } from './CalculationDetails';
 import { ProjectionCards } from './ProjectionCards';
 import { TimingGrid } from './TimingGrid';
@@ -17,7 +16,6 @@ export function EventEstimation() {
       </div>
       <CalculationDetails />
       <ProjectionCards />
-      <ScenarioComparison />
       <TimingGrid />
     </section>
   );

@@ -86,9 +86,8 @@ src/
 - Tổng dự kiến đến cuối event ở level hiện tại, tổng dự kiến khi bang max và tổng không nạp gói 249.
 - Hai lựa chọn mua hàng tác động độc lập đến công thức. Tắt mua bình bằng kim cương vẫn luôn giữ `60` bình quảng cáo mỗi ngày.
 - Trường hợp tắt đồng thời gói 249 và bình Daily mua bằng kim cương.
-- Mỗi thay đổi checkbox cập nhật kết quả chính và HP/bình còn thiếu ở mốc `3.5M`, `5M` cho cả level hiện tại và bang max.
-- Bảng so sánh tính đủ bốn scenario × hai mức level, độc lập với trạng thái checkbox đang chọn.
-- Bình nhóm 249 tương lai dùng đúng số ngày còn lại của event; khi không nạp vẫn giữ `10` bình free/ngày. Scenario không nạp chỉ loại `số ngày còn lại × 200` bình trả phí, không sửa snapshot quá khứ.
+- Mỗi thay đổi checkbox cập nhật kết quả chính và HP/bình còn thiếu ở mốc của vòng đang tính (`27`: `3.5M`, `40`: `5M`) cho cả level hiện tại và bang max.
+- Bình nhóm 249 tương lai dùng đúng số ngày còn lại của event; khi không nạp vẫn giữ `10` bình free/ngày. Khi không nạp chỉ loại `số ngày còn lại × 200` bình trả phí, không sửa snapshot quá khứ.
 - Bình còn thiếu cho mốc mục tiêu luôn dùng ceiling.
 - Input parse được dùng giá trị đã floor để tính; dữ liệu thiếu hoặc không hợp lệ chỉ làm mất kết quả phụ thuộc, không ảnh hưởng kết quả độc lập.
 

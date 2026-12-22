@@ -91,7 +91,6 @@ describe('calculation formulas', () => {
     {
       buyPackage249: true,
       buyDailyDiamonds: true,
-      key: 'both',
       bottles: 1450,
       total: 1726000,
       daily: 510,
@@ -100,7 +99,6 @@ describe('calculation formulas', () => {
     {
       buyPackage249: false,
       buyDailyDiamonds: true,
-      key: 'noPackage',
       bottles: 1050,
       total: 1526000,
       daily: 510,
@@ -109,7 +107,6 @@ describe('calculation formulas', () => {
     {
       buyPackage249: true,
       buyDailyDiamonds: false,
-      key: 'noDaily',
       bottles: 550,
       total: 1276000,
       daily: 60,
@@ -118,18 +115,16 @@ describe('calculation formulas', () => {
     {
       buyPackage249: false,
       buyDailyDiamonds: false,
-      key: 'neither',
       bottles: 150,
       total: 1076000,
       daily: 60,
       packageFormula: '10 [free]',
     },
   ] as const)(
-    'keeps all comparison formulas independent of the selected $key scenario',
+    'explains the projection (package: $buyPackage249, daily: $buyDailyDiamonds)',
     ({
       buyPackage249,
       buyDailyDiamonds,
-      key,
       bottles,
       total,
       daily,
@@ -139,29 +134,21 @@ describe('calculation formulas', () => {
         { ...config, buyPackage249, buyDailyDiamonds },
         now,
       );
-      expect(result.selectedScenario).toBe(key);
-      expect(result.projectedCurrent).toBe(result.scenarios[key].current);
-      expect(result.projectedMax).toBe(result.scenarios[key].max);
       expect(result.projectedCurrent.value).toBe(total);
       expect(result.projectedMax.value).toBe(total + 46500);
       expect(result.totalBottles.value).toBe(bottles);
       expect(result.totalBottles.formatFormula(plain)).toBe(
         `10 + 2 × ${daily} [Daily] + 2 × ${packageFormula} = ${bottles} batteries`,
       );
-      expect(result.scenarios.both.current.formatFormula(plain)).toBe(
-        `${translator('en')('scenarioTotalFormula')}\n100 + 200 + 300 + 725000 + 2000 + 998400 = 1726000 HP`,
+      const extra = total - 600;
+      expect(result.projectedExtra.formatFormula(plain)).toBe(
+        `${translator('en')('projectedExtraFormula')}\n${bottles * 500} + 2000 + 998400 = ${extra} HP`,
       );
-      expect(result.scenarios.noPackage.current.formatFormula(plain)).toBe(
-        '1726000 − 200 × 2 × 500 = 1526000 HP',
+      expect(result.projectedCurrent.formatFormula(plain)).toBe(
+        `${translator('en')('currentLevelFormula')}\n100 + 200 + 300 + ${extra} = ${total} HP`,
       );
-      expect(result.scenarios.noDaily.current.formatFormula(plain)).toBe(
-        '1726000 − 90 × 5 × 2 × 500 = 1276000 HP',
-      );
-      expect(result.scenarios.neither.current.formatFormula(plain)).toBe(
-        '1726000 − 200 × 2 × 500 − 90 × 5 × 2 × 500 = 1076000 HP',
-      );
-      expect(result.scenarios[key].max.formatFormula(plain)).toBe(
-        `${total} + 46500 = ${total + 46500} HP`,
+      expect(result.projectedMax.formatFormula(plain)).toBe(
+        `${total} + 46500 HP (93 batteries) = ${total + 46500} HP`,
       );
     },
   );
@@ -177,11 +164,9 @@ describe('calculation formulas', () => {
       expect(result.totalBottleHp.formatFormula(plain)).toBe(
         '— batteries × 500 HP = — HP',
       );
-      for (const scenario of Object.values(result.scenarios)) {
-        expect(scenario.current.value).toBeNull();
-        expect(scenario.current.formatFormula(plain)).toContain('= — HP');
-        expect(scenario.max.value).toBeNull();
-      }
+      expect(result.projectedCurrent.value).toBeNull();
+      expect(result.projectedCurrent.formatFormula(plain)).toContain('= — HP');
+      expect(result.projectedMax.value).toBeNull();
       expect(result.recoveryHp.value).toBe(998400);
       expect(result.futureDailyBottles).toBe(1020);
       expect(result.extraMaxHp.value).toBe(46500);
@@ -220,9 +205,7 @@ describe('calculation formulas', () => {
     expect(result.dischargeHp.value).toBe(-19200);
     expect(result.dischargeHp.formatFormula(plain)).toContain('= -19200 HP');
     expect(result.totalBottles.value).toBe(10);
-    expect(result.scenarios.noDaily.current.formatFormula(plain)).toBe(
-      '5600 − 90 × 5 × 0 × 500 = 5600 HP',
-    );
+    expect(result.projectedCurrent.value).toBe(5600);
   });
 
   it('formats one calculation snapshot in every supported language without recalculating', () => {
@@ -238,10 +221,9 @@ describe('calculation formulas', () => {
       result.recoveryHp,
       result.resetHp,
       result.totalBottleHp,
-      ...Object.values(result.scenarios).flatMap(({ current, max }) => [
-        current,
-        max,
-      ]),
+      result.projectedExtra,
+      result.projectedCurrent,
+      result.projectedMax,
     ];
     for (const [locale, numberLocale] of Object.entries(locales)) {
       const label = translator(locale as Locale);
@@ -267,8 +249,8 @@ describe('calculation formulas', () => {
       expect(result.totalBottles.formatFormula(context)).toContain(
         `(10 [${label('freeSource')}] + 200 [249])`,
       );
-      expect(result.scenarios.both.current.formatFormula(context)).toContain(
-        label('scenarioTotalFormula'),
+      expect(result.projectedCurrent.formatFormula(context)).toContain(
+        label('currentLevelFormula'),
       );
     }
   });
