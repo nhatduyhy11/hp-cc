@@ -7,6 +7,7 @@ import { accountInputsMessages } from './components/AccountInputs.i18n';
 import { guideMessages } from './components/Guide/Guide.i18n';
 import { cautionMessages } from './components/Guide/CautionButton/CautionButton.i18n';
 import { eventEstimationMessages } from './components/ResultsDashboard/EventEstimation/EventEstimation.i18n';
+import { hpDischargeMessages } from './components/ResultsDashboard/HpDischarge.i18n';
 import { targetProgressMessages } from './components/ResultsDashboard/TargetProgress.i18n';
 
 export type LocalizedText = Record<Locale, string>;
@@ -155,6 +156,7 @@ export const messageSources = [
   cautionMessages,
   eventEstimationMessages,
   targetProgressMessages,
+  hpDischargeMessages,
 ] as const;
 
 export const messages = {
@@ -168,6 +170,7 @@ export const messages = {
   ...cautionMessages,
   ...eventEstimationMessages,
   ...targetProgressMessages,
+  ...hpDischargeMessages,
 };
 
 export type TranslationKey = keyof typeof messages;

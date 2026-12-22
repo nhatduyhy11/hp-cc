@@ -72,7 +72,10 @@ export default function App() {
               onChange={handleNumericChange}
               onBlur={normalizeField}
             />
-            <ResultsDashboard />
+            <ResultsDashboard
+              onChange={handleNumericChange}
+              onBlur={normalizeField}
+            />
           </div>
         </main>
 

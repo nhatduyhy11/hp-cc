@@ -24,7 +24,6 @@ const fields: Array<{ field: NumericField; label: TranslationKey }> = [
   { field: 'currentHp', label: 'currentHp' },
   { field: 'hpBackup', label: 'hpBackup' },
   { field: 'currentBottles', label: 'currentBottles' },
-  { field: 'recoveryLimit', label: 'recoveryLimit' },
 ];
 
 export function AccountInputs({ onChange, onBlur }: AccountInputsProps) {

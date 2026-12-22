@@ -17,7 +17,7 @@ Trạng thái: đang thu thập yêu cầu, chưa triển khai. Các phần chư
 - Vùng đầu trang có các config được đánh số `[1] [2] … [+]`, cho phép lưu nhiều bộ thông số trong localStorage.
 - Vùng đầu trang có lựa chọn ngôn ngữ `VN / EN`. Giao diện hỗ trợ đầy đủ tiếng Việt và tiếng Anh.
 - Khi vào trang, load config đã lưu nếu có.
-- Có 6 ô input account: 5 ô trong nhóm Input của ảnh và `Giới hạn dự trữ HP`.
+- Có 5 ô input account chính trong nhóm Input của ảnh. `Giới hạn dự trữ HP` (A6) nằm riêng trong section tùy chọn `Xả HP dự trữ`, cạnh mốc mục tiêu, cùng ba kết quả phụ thuộc vào nó.
 - Chưa chốt bố cục chi tiết của vùng nhập liệu và kết quả, giao diện, màu sắc, hoặc hành vi trên điện thoại.
 
 ## Sáu input đã xác nhận
@@ -47,7 +47,7 @@ Default hard-code của config đầu tiên: Current Merit `0`, Max HP reset/day
 Chi tiết hành vi đã xác nhận:
 
 - Lưu thủ công: nút `[Lưu]` ghi config đang chọn vào localStorage. Không tự lưu khi sửa input, đổi tên, chuyển config hoặc clone.
-- Mỗi config gồm 6 ô input, ngày kết thúc và các tham số người dùng được phép thay đổi: lv bang hiện tại, lv max, mức hồi HP, lựa chọn mua gói 249 và lựa chọn mua bình Daily bằng kim cương.
+- Mỗi config gồm 6 ô input (5 ô chính và giới hạn dự trữ), ngày kết thúc và các tham số người dùng được phép thay đổi: lv bang hiện tại, lv max, mức hồi HP, lựa chọn mua gói 249 và lựa chọn mua bình Daily bằng kim cương.
 - Khi bấm `[Lưu]`, ghi nhớ config đang chọn để mở lại config đó ở lần truy cập sau. Chuyển tab config chỉ cập nhật state trong phiên hiện tại.
 - Khi chưa có dữ liệu lưu: tạo config `[1]` với bộ giá trị mặc định đã chốt ở trên.
 - Nhấn `[+]` tạo bản sao của config đang chọn và chuyển sang config mới, giúp thay đổi để so sánh.
@@ -178,7 +178,7 @@ UI cần có icon thông tin/popover cạnh `Số bình hiện tại`, `Tổng b
 - `2 giờ` trong công thức thời gian cần xả là business constant cố định.
 - `Thời gian hồi đầy (giờ) = ROUNDDOWN((giới hạn dự trữ − HP dự trữ hiện tại) / (mức hồi HP mỗi phút × 60), 0)`.
 - `HP cần xả = thời gian cần xả × mức hồi HP mỗi phút × 60`.
-- `Thời gian cần xả` và `HP cần xả` được phép hiển thị số âm; không clamp hai kết quả này về `0`.
+- `Thời gian cần xả` và `HP cần xả` được phép âm trong công thức. Khi kết quả `≤ 0`, UI hiển thị `Không cần xả` và `0 HP`; giá trị âm xem trong tooltip công thức.
 - `Bình thêm khi bang max level = lookup(lv max).total − lookup(lv hiện tại).total`.
 - `HP thêm khi bang max level = bình thêm khi bang max level × 500`.
 - `Tổng dự kiến đến cuối event — bang max level = Tổng dự kiến đến cuối event — level hiện tại + HP thêm khi bang max level`.

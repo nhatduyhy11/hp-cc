@@ -50,11 +50,4 @@ export const eventEstimationMessages = {
     id: 'Perkiraan HP tambahan',
     zh: '预计新增 HP',
   },
-  dischargeHp: {
-    vi: 'HP cần xả',
-    en: 'HP to discharge',
-    th: 'HP ที่ต้องใช้',
-    id: 'HP yang perlu digunakan',
-    zh: '需要消耗的 HP',
-  },
 } as const satisfies Record<string, LocalizedText>;
